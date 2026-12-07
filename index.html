@@ -181,7 +181,8 @@ footer .logo{color:#fff;margin-bottom:12px}
 .rv .who div span{display:block;font-size:13px;color:var(--soft)}
 @media(max-width:900px){.rv-grid{grid-template-columns:minmax(0,1fr)}}
 /* smile gallery */
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ba{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(10,79,181,.06)}
 .ba .pic{position:relative}
 .ba img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
@@ -307,6 +308,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
       <figure class="ba"><div class="pic"><img src="smile-whitening.jpg" width="1200" height="800" loading="lazy" alt="Smile before and after whitening: yellow stained teeth on the left, bright white teeth on the right"><span class="tag l">Before</span><span class="tag r">After</span></div><figcaption><b>Teeth whitening</b><span>One in-chair session, about 75 minutes</span></figcaption></figure>
       <figure class="ba"><div class="pic"><img src="smile-clean.jpg" width="1200" height="800" loading="lazy" alt="Smile before and after a professional clean: dull stained teeth on the left, clean brighter teeth on the right"><span class="tag l">Before</span><span class="tag r">After</span></div><figcaption><b>Professional clean and polish</b><span>Stain and tartar removal at a routine check-up</span></figcaption></figure>
       <figure class="ba"><div class="pic"><img src="smile-implant.jpg" width="1200" height="800" loading="lazy" alt="Smile before and after a dental implant: a gap from a missing front tooth on the left, a complete smile on the right"><span class="tag l">Before</span><span class="tag r">After</span></div><figcaption><b>Single-tooth implant</b><span>Missing front tooth replaced with an implant crown</span></figcaption></figure>
+      <figure class="ba"><div class="pic"><img src="smile-braces.jpg" width="1200" height="800" loading="lazy" alt="Close-up smile with metal braces and light blue bands on the upper and lower teeth"><span class="tag r">In treatment</span></div><figcaption><b>Braces</b><span>Metal braces gently straighten crooked teeth</span></figcaption></figure>
     </div>
     <p class="gal-note">Sample images created for this demo website. Individual results vary.</p>
   </div>
@@ -442,7 +444,7 @@ const services=[
   {i:'check',t:'Check-ups and cleaning',d:'Exam, scale and polish, and gum health check every six months.',p:'$85'},
   {i:'white',t:'Teeth whitening',d:'In-chair whitening in one visit, or custom take-home trays.',p:'$249'},
   {i:'implant',t:'Dental implants',d:'Permanent replacement for missing teeth, planned with 3D scans.',p:'$1,890'},
-  {i:'align',t:'Clear aligners',d:'Nearly invisible braces with progress checks every six weeks.',p:'$2,950'},
+  {i:'align',t:'Braces and clear aligners',d:'Metal braces or nearly invisible aligners, with progress checks every six weeks.',p:'$2,950'},
   {i:'kids',t:'Children’s dentistry',d:'Friendly first visits, sealants and fluoride for ages 2 and up.',p:'$65'},
   {i:'sos',t:'Emergency care',d:'Toothache, broken teeth or lost fillings seen the same day.',p:'$95'}
 ];
