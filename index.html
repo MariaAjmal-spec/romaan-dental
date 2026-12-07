@@ -71,12 +71,13 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .art{position:relative;aspect-ratio:1/1;max-height:520px;width:100%;justify-self:center}
 .art svg{width:100%;height:100%;display:block}
 .art .photo{width:100%;height:100%;object-fit:cover;display:block;border-radius:28px;box-shadow:0 18px 40px rgba(10,79,181,.16)}
-.appt{position:absolute;left:0;bottom:3%;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);color:#0d1b33;border-radius:16px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;gap:12px;align-items:center}
-.appt i{width:40px;height:40px;border-radius:12px;background:#e3eeff;display:grid;place-items:center;flex:none}
-.appt small{display:block;color:#4a5b78;font-size:13px}
-.appt b{font:600 16px Sora,sans-serif;white-space:nowrap}
+.appt{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);color:#0d1b33;border-radius:13px;padding:8px 13px 8px 9px;box-shadow:0 8px 22px rgba(0,0,0,.16);display:flex;gap:9px;align-items:center}
+.appt i{width:32px;height:32px;border-radius:9px;background:#e3eeff;display:grid;place-items:center;flex:none}
+.appt i svg{width:18px;height:18px}
+.appt small{display:block;color:#4a5b78;font-size:11.5px;line-height:1.3}
+.appt b{font:600 14px/1.3 Sora,sans-serif;white-space:nowrap}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-height:360px;order:2}.hero-text{display:contents}.hero-text>h1{order:0}.hero-text>.lead{order:1}.hero-cta{order:3;margin-top:0}.facts{order:4;margin-top:8px}}
-@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.appt{left:4px;padding:10px 14px}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.appt{left:10px;bottom:10px}}
 /* strip */
 .strip{background:color-mix(in srgb,var(--mint) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-block:1px solid var(--glassLine)}
 .strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:22px}
