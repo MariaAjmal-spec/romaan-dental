@@ -181,8 +181,39 @@ footer .logo{color:#fff;margin-bottom:12px}
 .rv .who div span{display:block;font-size:13px;color:var(--soft)}
 @media(max-width:900px){.rv-grid{grid-template-columns:minmax(0,1fr)}}
 /* smile gallery */
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-@media(max-width:1100px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+/* before/after slider */
+.feature{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:24px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(12px,2vw,20px);box-shadow:0 12px 32px rgba(10,79,181,.08)}
+.compare{--pos:50%;position:relative;aspect-ratio:3/2;border-radius:18px;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--mint2)}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.compare .after{clip-path:inset(0 0 0 var(--pos))}
+.compare .line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 10px rgba(0,0,0,.25);pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:var(--pos);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--pine);transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none}
+.compare .tag{position:absolute;top:12px;z-index:2;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.9);color:#0d1b33;pointer-events:none}
+.compare .tag.l{left:12px}.compare .tag.r{right:12px;background:var(--coral);color:#fff}
+.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;min-height:0;opacity:0;cursor:ew-resize;z-index:3}
+.compare:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:3px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+.feature h3{font-size:clamp(22px,2.4vw,28px)}
+.feature p{color:var(--soft);margin-top:12px}
+.ticks{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px}
+.ticks li::before{content:"✓";color:var(--coral);font-weight:700;margin-right:10px}
+@media(max-width:820px){.feature{grid-template-columns:minmax(0,1fr)}.feature-text{padding:4px 8px 10px}}
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* booking extras */
+.done-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.done .btn-ghost{color:var(--pine)}
+.map{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--mint2)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.dir{display:inline-block;margin-top:10px;font-weight:600;color:var(--pine)}
+/* WhatsApp button */
+.wa{position:fixed;right:20px;bottom:20px;z-index:31;display:flex;align-items:center;gap:10px;background:#15803d;color:#fff;text-decoration:none;font-weight:600;padding:15px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.22);transition:transform .15s}
+.wa:hover{transform:translateY(-2px) scale(1.05)}
+.wa svg{flex:none;width:26px;height:26px}
+.wa span{display:none}
+@media(max-width:760px){.wa{bottom:88px;right:14px;padding:13px}}
 .ba{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(10,79,181,.06)}
 .ba .pic{position:relative}
 .ba img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
@@ -304,8 +335,24 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
       <h2>Smile gallery</h2>
       <p class="lead">Real-world results you can expect from our most popular treatments. Ask to see more cases at your consultation.</p>
     </div>
+    <div class="feature">
+      <div class="compare">
+        <img src="smile-whitening-before.jpg" width="1200" height="800" loading="lazy" alt="Before whitening: yellow, stained teeth">
+        <img class="after" src="smile-whitening-after.jpg" width="1200" height="800" loading="lazy" alt="After whitening: bright, white teeth">
+        <span class="tag l">Before</span><span class="tag r">After</span>
+        <span class="line" aria-hidden="true"></span>
+        <span class="knob" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Drag to compare teeth before and after whitening">
+      </div>
+      <div class="feature-text">
+        <span class="kicker">Drag the slider to compare</span>
+        <h3>Teeth whitening, up to 8 shades brighter</h3>
+        <p>One relaxed 75-minute in-chair session with sensitivity care included. Most patients see the full result the same day.</p>
+        <ul class="ticks"><li>Safe, dentist-led whitening gel</li><li>Custom take-home trays to keep your shade</li><li>From $249, or 0% monthly payments</li></ul>
+        <a class="btn btn-coral" href="#book" data-svc="Teeth whitening">Book whitening</a>
+      </div>
+    </div>
     <div class="gal">
-      <figure class="ba"><div class="pic"><img src="smile-whitening.jpg" width="1200" height="800" loading="lazy" alt="Smile before and after whitening: yellow stained teeth on the left, bright white teeth on the right"><span class="tag l">Before</span><span class="tag r">After</span></div><figcaption><b>Teeth whitening</b><span>One in-chair session, about 75 minutes</span></figcaption></figure>
       <figure class="ba"><div class="pic"><img src="smile-clean.jpg" width="1200" height="800" loading="lazy" alt="Smile before and after a professional clean: dull stained teeth on the left, clean brighter teeth on the right"><span class="tag l">Before</span><span class="tag r">After</span></div><figcaption><b>Professional clean and polish</b><span>Stain and tartar removal at a routine check-up</span></figcaption></figure>
       <figure class="ba"><div class="pic"><img src="smile-implant.jpg" width="1200" height="800" loading="lazy" alt="Smile before and after a dental implant: a gap from a missing front tooth on the left, a complete smile on the right"><span class="tag l">Before</span><span class="tag r">After</span></div><figcaption><b>Single-tooth implant</b><span>Missing front tooth replaced with an implant crown</span></figcaption></figure>
       <figure class="ba"><div class="pic"><img src="smile-braces.jpg" width="1200" height="800" loading="lazy" alt="Close-up smile with metal braces and light blue bands on the upper and lower teeth"><span class="tag r">In treatment</span></div><figcaption><b>Braces</b><span>Metal braces gently straighten crooked teeth</span></figcaption></figure>
@@ -380,6 +427,8 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
         <div><b>Email</b><br><a href="mailto:hello@romaan-dental.example">hello@romaan-dental.example</a></div>
       </div>
       <div class="access"><span>Free parking</span><span>Wheelchair accessible</span><span>Bus 14 stops outside</span></div>
+      <div class="map"><iframe title="Map showing the Romaan Dental area in Springfield" src="https://www.google.com/maps?q=Springfield,+IL&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Springfield,+IL" target="_blank" rel="noopener">Get directions →</a>
     </div>
     <form id="bookForm" novalidate>
       <div class="f"><label for="fName">Full name</label><input id="fName" name="name" autocomplete="name" required><span class="err" id="eName"></span></div>
@@ -390,7 +439,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
       <fieldset class="f full"><legend>Available times</legend><div class="slots" id="slots"></div><span class="err" id="eTime"></span></fieldset>
       <div class="f full"><label for="fNote">Anything we should know? (optional)</label><textarea id="fNote" name="note" placeholder="For example: tooth pain on the lower left, nervous about needles"></textarea></div>
       <div class="form-foot">
-        <small>Demo form: details are not sent anywhere.</small>
+        <small>Demo: bookings are saved in this browser only.</small>
         <button class="btn btn-coral" type="submit">Request appointment</button>
       </div>
       <div class="done" id="done" role="status" aria-live="polite"></div>
@@ -422,6 +471,7 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
   <div class="wrap copy"><span>© <span id="yr"></span> Romaan Dental Clinic. Sample website.</span><span class="credit">Website design: <a href="https://www.upwork.com/freelancers/~016f5a9707502e1f84" target="_blank" rel="noopener">Upwork</a> · <a href="https://www.linkedin.com/in/maria-ajmal-4748a4454/" target="_blank" rel="noopener">LinkedIn</a></span></div>
 </footer>
 
+<a class="wa" href="https://wa.me/15550142290?text=Hi%20Romaan%20Dental%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="Chat with us on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3.5 20.5l1.3-4.1a8.6 8.6 0 1 1 15.7-4.8z"/><path d="M9.2 8.6c.2 2.9 2.4 5.1 5.3 5.4l.9-1.2 1.8.7-.3 1.6c-4 .4-8.6-4.2-8.2-8.2l1.6-.3.7 1.8z" fill="currentColor" stroke="none"/></svg><span>Chat on WhatsApp</span></a>
 <div class="mbar" aria-label="Quick actions"><a class="btn btn-ghost" href="tel:+15550142290">Call us</a><a class="btn btn-coral" href="#book">Book online</a></div>
 
 <script>
@@ -474,8 +524,6 @@ document.getElementById('hoursBody').innerHTML=hours.map((h,i)=>`<tr class="${i=
 document.getElementById('yr').textContent=now.getFullYear();
 const next=new Date(now);next.setDate(now.getDate()+1);
 if(next.getDay()===0)next.setDate(next.getDate()+1);
-const dayName=next.toLocaleDateString('en-US',{weekday:'long'});
-document.getElementById('nextSlot').textContent=(next.getDay()===(now.getDay()+1)%7?'Tomorrow':dayName)+', 9:30 am';
 const pad=n=>String(n).padStart(2,'0');
 const localISO=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const fDate=document.getElementById('fDate');
@@ -483,22 +531,40 @@ fDate.min=localISO(now);fDate.value=localISO(next);
 const openHrs=[[8,19],[8,19],[8,19],[8,19],[8,17],[9,14],null];
 const slotsEl=document.getElementById('slots');
 const fmt=h=>{const hh=Math.floor(h),m=h%1?'30':'00';return `${(hh+11)%12+1}:${m} ${hh<12?'am':'pm'}`};
+const store={
+  get(){try{return JSON.parse(localStorage.getItem('rd-bookings')||'[]')}catch(e){return[]}},
+  add(b){try{const a=store.get();a.push(b);localStorage.setItem('rd-bookings',JSON.stringify(a))}catch(e){}}
+};
+const slotsFor=d=>{
+  const iso=localISO(d),oh=openHrs[(d.getDay()+6)%7];
+  if(!oh)return null;
+  const isToday=iso===localISO(now),nowH=now.getHours()+now.getMinutes()/60+1,mine=store.get(),out=[];
+  for(let h=oh[0];h<=oh[1]-1;h+=1.5){
+    const label=fmt(h);
+    out.push({label,taken:((d.getDate()*7+h*3)%5)<2||(isToday&&h<nowH)||mine.some(b=>b.date===iso&&b.time===label)});
+  }
+  return out;
+};
 const renderSlots=()=>{
+  document.getElementById('eTime').textContent='';
   const val=fDate.value;
   if(!val){slotsEl.innerHTML='<span class="none">Choose a date to see free times.</span>';return}
-  const d=new Date(val+'T12:00:00'),idx=(d.getDay()+6)%7,oh=openHrs[idx];
-  if(!oh){slotsEl.innerHTML='<span class="none">We are closed on Sundays. Please pick another day.</span>';return}
-  const isToday=val===localISO(now),nowH=now.getHours()+now.getMinutes()/60+1;
-  let html='';
-  for(let h=oh[0];h<=oh[1]-1;h+=1.5){
-    const taken=((d.getDate()*7+h*3)%5)<2||(isToday&&h<nowH);
-    html+=`<label class="slot"><input type="radio" name="time" value="${fmt(h)}"${taken?' disabled':''}><span>${fmt(h)}</span></label>`;
-  }
-  slotsEl.innerHTML=html;
-  if(!slotsEl.querySelector('input:not(:disabled)'))slotsEl.innerHTML='<span class="none">Fully booked. Please try the next day.</span>';
-  document.getElementById('eTime').textContent='';
+  const list=slotsFor(new Date(val+'T12:00:00'));
+  if(!list){slotsEl.innerHTML='<span class="none">We are closed on Sundays. Please pick another day.</span>';return}
+  if(!list.some(s=>!s.taken)){slotsEl.innerHTML='<span class="none">Fully booked. Please try the next day.</span>';return}
+  slotsEl.innerHTML=list.map(s=>`<label class="slot"><input type="radio" name="time" value="${s.label}"${s.taken?' disabled':''}><span>${s.label}</span></label>`).join('');
 };
 fDate.addEventListener('change',renderSlots);renderSlots();
+const showNext=()=>{
+  for(let i=0;i<14;i++){
+    const d=new Date(now);d.setDate(now.getDate()+i);
+    const s=(slotsFor(d)||[]).find(x=>!x.taken);
+    if(s){document.getElementById('nextSlot').textContent=`${i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'long'})}, ${s.label}`;return}
+  }
+};
+showNext();
+const fSvc=document.getElementById('fSvc');
+document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{fSvc.value=a.dataset.svc}));
 const btn=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
 btn.addEventListener('click',()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')});
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
@@ -515,13 +581,60 @@ form.addEventListener('submit',e=>{
   ok=setErr('eTime',tSel?'':'Please pick a time.')&&ok;
   if(!ok){const e1=form.querySelector('.err:not(:empty)');if(e1.id==='eTime'){const r=slotsEl.querySelector('input:not(:disabled)');if(r)r.focus()}else e1.previousElementSibling?.focus();return}
   const d=new Date(v('date')+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  store.add({date:v('date'),time:tSel.value});
   done.innerHTML='';
   const h=document.createElement('b');h.textContent='Thanks, '+v('name').split(' ')[0]+'! Your request is in.';
-  const p=document.createElement('span');p.textContent=`${v('service')} on ${d} at ${tSel.value}. We will call ${v('phone')} to confirm. (Demo: nothing was sent.)`;
-  done.append(h,p);done.classList.add('show');
+  const p=document.createElement('span');p.textContent=`${v('service')} on ${d} at ${tSel.value}. We will call ${v('phone')} to confirm.`;
+  const tm=tSel.value.match(/(\d+):(\d+) (am|pm)/),hh=(+tm[1])%12+(tm[3]==='pm'?12:0);
+  const endD=new Date(v('date')+'T00:00:00');endD.setHours(hh,+tm[2]+45);
+  const stamp=x=>localISO(x).replace(/-/g,'')+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';
+  const startD=new Date(v('date')+'T00:00:00');startD.setHours(hh,+tm[2]);
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Romaan Dental//Booking//EN','BEGIN:VEVENT','UID:'+Date.now()+'@romaan-dental.example','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART:'+stamp(startD),'DTEND:'+stamp(endD),'SUMMARY:Romaan Dental - '+v('service'),'LOCATION:1420 Maple Avenue\\, Suite 3\\, Springfield','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const acts=document.createElement('div');acts.className='done-acts';
+  const cal=document.createElement('a');cal.className='btn btn-coral';cal.textContent='Add to calendar';cal.download='romaan-dental-appointment.ics';cal.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  const wa=document.createElement('a');wa.className='btn btn-ghost';wa.textContent='Confirm on WhatsApp';wa.target='_blank';wa.rel='noopener';
+  wa.href='https://wa.me/15550142290?text='+encodeURIComponent(`Hi Romaan Dental, I just requested ${v('service')} on ${d} at ${tSel.value}. My name is ${v('name')}.`);
+  acts.append(cal,wa);
+  done.append(h,p,acts);done.classList.add('show');showNext();
   form.querySelectorAll('input,select,textarea,button').forEach(el=>{if(el.type!=='submit')el.disabled=true});
   form.querySelector('button[type=submit]').textContent='Request received';
   form.querySelector('button[type=submit]').disabled=true;
+});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,hasIO='IntersectionObserver' in window;
+// fade sections in as they scroll into view
+if(hasIO&&!rm){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;el.classList.add('in');io.unobserve(el);
+    setTimeout(()=>{el.classList.remove('reveal','in');el.style.transitionDelay=''},1400);
+  }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.head,.feature,.svc,.ba,.rv,.steps li,.doc,.pay>div,.chips,.hours,#bookForm,#faqList,.offer .wrap').forEach(el=>{
+    el.style.transitionDelay=([...el.parentElement.children].indexOf(el)%4)*90+'ms';
+    el.classList.add('reveal');io.observe(el);
+  });
+}
+// before/after slider, with a short "wiggle" hint when it first comes into view
+document.querySelectorAll('.compare').forEach(c=>{
+  const r=c.querySelector('input'),set=x=>c.style.setProperty('--pos',x+'%');
+  r.addEventListener('input',()=>set(r.value));
+  r.addEventListener('pointerdown',()=>{c.dataset.touched='1'});
+  r.addEventListener('keydown',()=>{c.dataset.touched='1'});
+  set(r.value);
+  if(!hasIO||rm)return;
+  const o=new IntersectionObserver(es=>{
+    if(!es[0].isIntersecting)return;
+    o.disconnect();
+    let t0=null;
+    const step=ts=>{
+      if(c.dataset.touched)return;
+      if(t0===null)t0=ts;
+      const k=(ts-t0)/1800;
+      if(k>=1){r.value=50;set(50);return}
+      const x=50+Math.sin(k*Math.PI*2)*20;r.value=x;set(x);requestAnimationFrame(step);
+    };
+    setTimeout(()=>requestAnimationFrame(step),700);
+  },{threshold:.6});
+  o.observe(c);
 });
 }
 </script>
