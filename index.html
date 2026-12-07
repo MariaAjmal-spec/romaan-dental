@@ -207,6 +207,12 @@ footer .logo{color:#fff;margin-bottom:12px}
 .done .btn-ghost{color:var(--pine)}
 .map{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--mint2)}
 .map iframe{width:100%;height:100%;border:0;display:block}
+.map-card{position:relative;display:block;width:100%;height:100%;text-decoration:none;color:var(--ink)}
+.map-card svg{width:100%;height:100%;display:block}
+.map-label{position:absolute;left:14px;bottom:14px;right:14px;max-width:320px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--soft);box-shadow:0 8px 20px rgba(10,79,181,.12)}
+.map-label b{display:block;color:var(--ink);font:600 15px Sora,sans-serif}
+.map-label em{display:block;font-style:normal;font-weight:600;color:var(--coral);margin-top:4px}
+.map-card:hover .map-label{border-color:var(--coral)}
 .dir{display:inline-block;margin-top:10px;font-weight:600;color:var(--pine)}
 /* WhatsApp button */
 .wa{position:fixed;right:20px;bottom:20px;z-index:31;display:flex;align-items:center;gap:10px;background:#15803d;color:#fff;text-decoration:none;font-weight:600;padding:15px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.22);transition:transform .15s}
@@ -427,7 +433,25 @@ legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
         <div><b>Email</b><br><a href="mailto:hello@romaan-dental.example">hello@romaan-dental.example</a></div>
       </div>
       <div class="access"><span>Free parking</span><span>Wheelchair accessible</span><span>Bus 14 stops outside</span></div>
-      <div class="map"><iframe title="Map showing the Romaan Dental area in Springfield" src="https://www.google.com/maps?q=Springfield,+IL&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="map" id="map">
+        <a class="map-card" href="https://www.google.com/maps/search/?api=1&amp;query=Springfield,+IL" target="_blank" rel="noopener" aria-label="Open the Romaan Dental location in Google Maps">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="640" height="400" fill="#eef4fd"/>
+            <path d="M-20 300C120 260 200 330 330 290S540 220 660 250" fill="none" stroke="#cfe2fb" stroke-width="34"/>
+            <rect x="60" y="40" width="130" height="90" rx="10" fill="#dcefe2"/>
+            <rect x="430" y="270" width="150" height="100" rx="10" fill="#dcefe2"/>
+            <g stroke="#ffffff" stroke-linecap="round">
+              <path d="M0 170H640M0 80H640M210 0V400M420 0V400" stroke-width="18"/>
+              <path d="M110 0V400M320 0V400M530 0V400M0 240H640M0 350H640" stroke-width="9"/>
+            </g>
+            <g fill="#d8e5f7"><rect x="230" y="100" width="70" height="50" rx="6"/><rect x="340" y="190" width="60" height="38" rx="6"/><rect x="230" y="190" width="70" height="38" rx="6"/><rect x="440" y="100" width="70" height="50" rx="6"/></g>
+            <circle cx="320" cy="170" r="46" fill="#1463e6" opacity=".14"/>
+            <path d="M320 186c-14-18-26-31-26-47a26 26 0 0 1 52 0c0 16-12 29-26 47z" fill="#1463e6"/>
+            <circle cx="320" cy="139" r="10" fill="#fff"/>
+          </svg>
+          <span class="map-label"><b>Romaan Dental</b>1420 Maple Avenue, Suite 3, Springfield<em>Open in Google Maps ↗</em></span>
+        </a>
+      </div>
       <a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Springfield,+IL" target="_blank" rel="noopener">Get directions →</a>
     </div>
     <form id="bookForm" novalidate>
@@ -531,6 +555,11 @@ fDate.min=localISO(now);fDate.value=localISO(next);
 const openHrs=[[8,19],[8,19],[8,19],[8,19],[8,17],[9,14],null];
 const slotsEl=document.getElementById('slots');
 const fmt=h=>{const hh=Math.floor(h),m=h%1?'30':'00';return `${(hh+11)%12+1}:${m} ${hh<12?'am':'pm'}`};
+// The claude.ai preview blocks outside embeds and downloads; real hosting (e.g. GitHub Pages) allows them.
+const sandboxed=/claudeusercontent\.com$/.test(location.hostname);
+if(!sandboxed){
+  document.getElementById('map').innerHTML='<iframe title="Map showing the Romaan Dental area in Springfield" src="https://www.google.com/maps?q=Springfield,+IL&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+}
 const store={
   get(){try{return JSON.parse(localStorage.getItem('rd-bookings')||'[]')}catch(e){return[]}},
   add(b){try{const a=store.get();a.push(b);localStorage.setItem('rd-bookings',JSON.stringify(a))}catch(e){}}
@@ -594,7 +623,7 @@ form.addEventListener('submit',e=>{
   const cal=document.createElement('a');cal.className='btn btn-coral';cal.textContent='Add to calendar';cal.download='romaan-dental-appointment.ics';cal.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   const wa=document.createElement('a');wa.className='btn btn-ghost';wa.textContent='Confirm on WhatsApp';wa.target='_blank';wa.rel='noopener';
   wa.href='https://wa.me/15550142290?text='+encodeURIComponent(`Hi Romaan Dental, I just requested ${v('service')} on ${d} at ${tSel.value}. My name is ${v('name')}.`);
-  acts.append(cal,wa);
+  if(sandboxed)acts.append(wa);else acts.append(cal,wa);
   done.append(h,p,acts);done.classList.add('show');showNext();
   form.querySelectorAll('input,select,textarea,button').forEach(el=>{if(el.type!=='submit')el.disabled=true});
   form.querySelector('button[type=submit]').textContent='Request received';
